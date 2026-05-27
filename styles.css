@@ -1,31 +1,31 @@
 :root {
 
-    --bg - primary: #0b0f19;
-    --bg - secondary: #111827;
-    --bg - tertiary: #1f2937;
-    --text - primary: #f3f4f6;
-    --text - secondary: #9ca3af;
+    --bg-primary: #0b0f19;
+    --bg-secondary: #111827;
+    --bg-tertiary: #1f2937;
+    --text-primary: #f3f4f6;
+    --text-secondary: #9ca3af;
 
-    --accent - blue: #3b82f6;
-    --accent - blue - glow: rgba(59, 130, 246, 0.4);
-    --accent - purple: #7c3aed;
-    --accent - purple - glow: rgba(124, 58, 237, 0.4);
-    --accent - pink: #ec4899;
-    --accent - pink - glow: rgba(236, 72, 153, 0.4);
+    --accent-blue: #3b82f6;
+    --accent-blue-glow: rgba(59, 130, 246, 0.4);
+    --accent-purple: #7c3aed;
+    --accent-purple-glow: rgba(124, 58, 237, 0.4);
+    --accent-pink: #ec4899;
+    --accent-pink-glow: rgba(236, 72, 153, 0.4);
 
-    --border - light: rgba(255, 255, 255, 0.08);
-    --border - glow: rgba(124, 58, 237, 0.2);
-    --glass - bg: rgba(255, 255, 255, 0.03);
-    --glass - blur: blur(16px);
+    --border-light: rgba(255, 255, 255, 0.08);
+    --border-glow: rgba(124, 58, 237, 0.2);
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-blur: blur(16px);
 
-    --transition - smooth: all 0.4s cubic - bezier(0.2, 0.8, 0.2, 1);
-    --transition - fast: all 0.2s ease;
+    --transition-smooth: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    --transition-fast: all 0.2s ease;
 }
 
 * {
     margin: 0;
     padding: 0;
-    box- sizing: border - box;
+    box-sizing: border-box;
 }
 
 html {
