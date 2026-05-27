@@ -175,3 +175,77 @@ document.addEventListener('DOMContentLoaded', () => {
   setupContactForm();
   setupScrollTopBtn();
 });
+
+function renderSocialLinks() {
+  const container = document.getElementById('socialLinksContainer');
+  const footerContainer = document.getElementById('footerSocialsContainer');
+
+  if (container) container.innerHTML = '';
+  if (footerContainer) footerContainer.innerHTML = '';
+
+  PORTFOLIO_DATA.socials.forEach(social => {
+    const link = document.createElement('a');
+    link.href = social.url;
+    link.target = "_blank";
+    link.className = "social-icon";
+    link.setAttribute('aria-label', social.name);
+    link.innerHTML = social.iconSvg;
+
+    if (container) container.appendChild(link);
+
+    const footerLink = link.cloneNode(true);
+    if (footerContainer) footerContainer.appendChild(footerLink);
+  });
+}
+
+function renderSkills() {
+  const skillsGrid = document.getElementById('skillsGrid');
+  const techTags = document.getElementById('techTags');
+  if (!skillsGrid || !techTags) return;
+
+  skillsGrid.innerHTML = '';
+  PORTFOLIO_DATA.skills.forEach((skill, index) => {
+    const card = document.createElement('div');
+    card.className = "skill-card";
+    card.style.opacity = "0";
+
+    const iconHTML = getSkillIcon(skill.icon);
+
+    card.innerHTML = `
+      <div class="skill-header">
+        <div class="skill-icon-wrapper" style="background: linear-gradient(135deg, ${skill.color});">
+          ${iconHTML}
+        </div>
+        <h3 class="skill-name">${skill.name}</h3>
+      </div>
+      <div class="skill-progress">
+        <div class="skill-progress-bar" style="background: linear-gradient(135deg, ${skill.color}); width: 0%;" data-width="${skill.level}%"></div>
+      </div>
+      <div class="skill-footer">
+        <span class="skill-level">${skill.level}% Proficiência</span>
+      </div>
+    `;
+
+    skillsGrid.appendChild(card);
+  });
+
+  techTags.innerHTML = '';
+  PORTFOLIO_DATA.additionalSkills.forEach(tagText => {
+    const tag = document.createElement('span');
+    tag.className = "tech-tag";
+    tag.textContent = tagText;
+    techTags.appendChild(tag);
+  });
+}
+
+function getSkillIcon(iconName) {
+  const icons = {
+    'code': `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`,
+    'zap': `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
+    'server': `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>`,
+    'cloud': `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>`,
+    'database': `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>`,
+    'git-branch': `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>`
+  };
+  return icons[iconName] || icons['code'];
+}
