@@ -103,40 +103,52 @@ const PORTFOLIO_DATA = {
 
   experiences: [
     {
-      role: "Desenvolvedor Backend Junior",
-      company: "Vision Datalabs LLP",
-      location: "Navi Mumbai, Índia (Remoto)",
-      period: "Maio 2025 - Presente",
-      description: "Auxilio no desenvolvimento de microsserviços de IA generativa para tratamento de imagens de interiores e ferramentas para cálculo de tarifas logísticas.",
+      role: "Desenvolvedor de Software (Voluntário)",
+      company: "Pipoca Ágil",
+      location: "Brasília e Região (Remoto)",
+      period: "Fevereiro 2025 - Presente",
+      description: "Atuação voluntária no desenvolvimento de soluções de software e projetos colaborativos de ciência e tecnologia na comunidade Pipoca Ágil.",
       achievements: [
-        "Colaborei no desenvolvimento da API Room Visualizer baseada em modelos Gemini Pro.",
-        "Auxiliei na integração do Ratebot com banco de dados e Redis.",
-        "Implementei testes e pipelines de CI/CD para automatizar builds de testes."
+        "Colaboração no desenvolvimento de aplicações ágeis com foco em melhoria contínua de software.",
+        "Participação ativa em rituais ágeis (Scrum/Kanban) integrando equipes multidisciplinares."
       ],
       color: "var(--accent-blue)"
     },
     {
-      role: "Desenvolvedor Python (Estagiário)",
-      company: "Rejolut Technology Solutions",
-      location: "Navi Mumbai, Índia (Remoto)",
-      period: "Dezembro 2024 - Abril 2025",
-      description: "Auxiliei no desenvolvimento de algoritmos de processamento de texto e OCR para detecção automatizada de assinaturas físicas em contratos bancários.",
+      role: "Analista de Suporte Técnico Jr",
+      company: "Magazine Luiza",
+      location: "Goiânia, Go, Brasil",
+      period: "Setembro 2023 - Presente",
+      description: "Gestão da infraestrutura de TI da filial, assegurando a continuidade do negócio, suporte aos usuários de nível local e remoto e melhoria contínua.",
       achievements: [
-        "Contribuí para a acurácia do modelo de detecção de fraudes contratuais.",
-        "Ajudei a otimizar processos de validação manual do time de compliance.",
-        "Auxiliei na otimização de queries SQL Server reduzindo gargalos críticos de leitura."
+        "Colaboração direta com o time em projetos de infraestrutura de TI e novas implementações.",
+        "Criação de manuais e procedimentos técnicos para replicação em outras unidades.",
+        "Aplicação de metodologias (Yellow Belt) para otimização de atendimentos e soluções definitivas."
       ],
       color: "var(--accent-purple)"
     },
     {
-      role: "Desenvolvedor Python (Estagiário)",
-      company: "Autoplant System India",
-      location: "Mumbai, Índia (Remoto)",
-      period: "Dezembro 2023 - Junho 2024",
-      description: "Atuei na resolução de problemas de programação linear matemática aplicados à logística e distribuição de frotas industriais de cimento.",
+      role: "Analista de Logística Jr",
+      company: "Magazine Luiza",
+      location: "Goiânia, Go, Brasil",
+      period: "Julho 2022 - Agosto 2023",
+      description: "Gestão e acompanhamento de níveis de serviço (SLA), transportes e performance de parceiros de distribuição.",
       achievements: [
-        "Auxiliei na criação do motor de decisão LPP economizando custos de frete ferroviário.",
-        "Desenvolvi scripts de Web Scraping robustos que extraíam preços diários de combustíveis de portais públicos."
+        "Monitoramento diário do status de entregas e gestão de transporte de curta distância.",
+        "Avaliação técnica de performance de parceiros logísticos identificando melhorias.",
+        "Solução rápida de intercorrências de transporte minimizando impactos para os clientes."
+      ],
+      color: "var(--accent-pink)"
+    },
+    {
+      role: "Assistente Administrativo II",
+      company: "Magazine Luiza",
+      location: "Goiânia, Go, Brasil",
+      period: "Janeiro 2022 - Junho 2022",
+      description: "Responsável pelo faturamento de pedidos, controle fiscal e relatórios de vendas da filial.",
+      achievements: [
+        "Emissão de notas fiscais, controle de faturamento diário e gestão de XMLs/arquivos fiscais.",
+        "Elaboração de planilhas de controle e relatórios de faturamento via Google Sheets e ERP."
       ],
       color: "#f97316"
     }
