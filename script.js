@@ -40,3 +40,36 @@ const PORTFOLIO_DATA = {
     { name: "Docker", level: 65, color: "#3b82f6, #1d4ed8", icon: "server" },
     { name: "Git & Gitflow", level: 85, color: "#ef4444, #dc2626", icon: "git-branch" }
   ],
+
+  additionalSkills: [
+    "Node.js", "Express", "TypeScript", "MongoDB", "Redis",
+    "AWS (S3/EC2)", "CI/CD (GitHub Actions)", "Scrum", "Pandas & Numpy", "NoSQL"
+  ],
+
+  projects: [
+    {
+      title: "Room Visualizer AI",
+      description: "Uma API alimentada por inteligência artificial baseada no Google Gemini que permite a usuários carregarem fotos de ambientes e trocar pisos, tintas ou papéis de parede de maneira realista e instantânea.",
+      icon: "🎨",
+      image: "img/profile.png",
+      tech: ["FastAPI", "Gemini Pro Vision", "Python", "AWS S3", "OpenCV"],
+      github: "https://github.com",
+      live: "https://example.com",
+      gradient: "var(--accent-blue), var(--accent-purple)",
+      stars: "148",
+      views: "3.2k",
+      features: ["Segmentação automática", "Substituição de texturas", "Filtro anti-ruído", "Dashboard em React"]
+    },
+    {
+      title: "Logistic Ratebot",
+      description: "Chatbot e API de alta performance para cálculo automatizado de fretes e rotas de logística integrada com Google Sheets e bancos de dados corporativos, reduzindo buscas manuais em 85%.",
+      icon: "🚚",
+      image: "img/profile.png",
+      tech: ["FastAPI", "Google Sheets API", "SQL Server", "Pandas", "Redis"],
+      github: "https://github.com",
+      live: "https://example.com",
+      gradient: "var(--accent-purple), var(--accent-pink)",
+      stars: "96",
+      views: "1.8k",
+      features: ["Consulta em menos de 100ms", "Algoritmo de menor rota", "Geração de PDFs", "Integração WhatsApp"]
+    },
