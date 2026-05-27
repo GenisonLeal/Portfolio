@@ -497,3 +497,90 @@ a {
   box-shadow: 0 0 15px var(--accent-purple-glow);
   transform: translateY(-4px) rotate(8deg);
 }
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  cursor: pointer;
+  z-index: 10;
+}
+
+.scroll-mouse {
+  width: 28px;
+  height: 46px;
+  border: 2px solid var(--text-secondary);
+  border-radius: 99px;
+  display: flex;
+  justify-content: center;
+  padding-top: 8px;
+}
+
+.scroll-wheel {
+  width: 4px;
+  height: 8px;
+  background: var(--accent-purple);
+  border-radius: 99px;
+  animation: scroll-wheel-anim 1.5s infinite ease-in-out;
+}
+
+@keyframes scroll-wheel-anim {
+  0% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(6px); opacity: 0.3; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@media (max-width: 992px) {
+  .scroll-indicator { display: none; }
+}
+
+.cube-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.python-cube-container {
+  position: relative;
+  width: 320px;
+  height: 320px;
+  perspective: 1000px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.orbit-ring {
+  position: absolute;
+  border: 1px dashed rgba(124, 58, 237, 0.25);
+  border-radius: 50%;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+
+.ring-1 {
+  width: 380px;
+  height: 380px;
+  transform: rotateX(70deg) rotateY(15deg);
+  animation: rotate-orbit-1 30s linear infinite;
+}
+
+.ring-2 {
+  width: 440px;
+  height: 440px;
+  transform: rotateX(65deg) rotateY(-20deg);
+  animation: rotate-orbit-2 45s linear infinite;
+}
+
+.ring-3 {
+  width: 500px;
+  height: 500px;
+  transform: rotateX(60deg) rotateY(40deg);
+  animation: rotate-orbit-3 60s linear infinite;
+}
+
+@keyframes rotate-orbit-1 { 100% { transform: rotateX(70deg) rotateY(15deg) rotateZ(360deg); } }
+@keyframes rotate-orbit-2 { 100% { transform: rotateX(65deg) rotateY(-20deg) rotateZ(-360deg); } }
+@keyframes rotate-orbit-3 { 100% { transform: rotateX(60deg) rotateY(40deg) rotateZ(360deg); } }
