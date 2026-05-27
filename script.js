@@ -249,3 +249,112 @@ function getSkillIcon(iconName) {
   };
   return icons[iconName] || icons['code'];
 }
+
+function renderProjects() {
+  const projectsGrid = document.getElementById('projectsGrid');
+  const toggleBtn = document.getElementById('projectsToggleBtn');
+  if (!projectsGrid || !toggleBtn) return;
+
+  const LIMIT = 3;
+  let showAll = false;
+
+  function draw() {
+    if (projectsGrid) projectsGrid.innerHTML = '';
+    const items = showAll ? PORTFOLIO_DATA.projects : PORTFOLIO_DATA.projects.slice(0, LIMIT);
+
+    items.forEach((project, idx) => {
+      const card = document.createElement('div');
+      card.className = "project-card";
+      card.style.opacity = "0";
+
+      card.innerHTML = `
+        <div class="project-card-inner">
+          <div class="project-card-front">
+            <div class="project-media-container">
+              <img src="${project.image}" alt="${project.title}" class="project-thumb">
+              <div class="project-stats">
+                <div class="stat-badge">⭐ ${project.stars}</div>
+                <div class="stat-badge">👁️ ${project.views}</div>
+              </div>
+              <div class="flip-hint">
+                <span>🔄</span> Hover para explorar
+              </div>
+            </div>
+            <div class="project-content">
+              <div>
+                <h3 class="project-title">${project.icon} ${project.title}</h3>
+                <p class="project-description">${project.description}</p>
+              </div>
+              <div class="project-tech">
+                ${project.tech.slice(0, 3).map(t => `<span class="tech-badge">${t}</span>`).join('')}
+                ${project.tech.length > 3 ? `<span class="tech-badge">+${project.tech.length - 3}</span>` : ''}
+              </div>
+            </div>
+          </div>
+          
+          <div class="project-card-back" style="background: linear-gradient(135deg, ${project.gradient});">
+            <div class="project-back-content">
+              <h3 class="project-back-title">${project.title}</h3>
+              <p class="project-back-description">${project.description}</p>
+              
+              <div class="project-features">
+                <h4 class="features-title">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                  Recursos Chave
+                </h4>
+                <div class="features-grid-2col">
+                  ${project.features.slice(0, 4).map(f => `
+                    <div class="feature-item">
+                      <div class="feature-dot"></div>
+                      <span>${f}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+              
+              <div class="project-tech-list">
+                <h4 class="tech-list-title">Tecnologias</h4>
+                <div class="tech-list">
+                  ${project.tech.map(t => `<span class="tech-list-badge">${t}</span>`).join('')}
+                </div>
+              </div>
+            </div>
+            
+            <div class="project-buttons">
+              <a href="${project.github}" target="_blank" class="btn-code" onclick="event.stopPropagation();">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                Código
+              </a>
+              <a href="#" class="btn-demo" onclick="event.stopPropagation(); zoomProjectImage('${project.image}'); return false;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                Zoom
+              </a>
+            </div>
+          </div>
+        </div>
+      `;
+
+      if (projectsGrid) projectsGrid.appendChild(card);
+    });
+
+    if (PORTFOLIO_DATA.projects.length <= LIMIT) {
+      if (toggleBtn) toggleBtn.style.display = "none";
+    } else {
+      if (toggleBtn) {
+        toggleBtn.style.display = "inline-block";
+        toggleBtn.textContent = showAll ? "Ver Menos" : `Ver Mais (${PORTFOLIO_DATA.projects.length - LIMIT})`;
+      }
+    }
+
+    setupIntersectionObserver();
+  }
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      showAll = !showAll;
+      draw();
+    });
+  }
+
+  draw();
+}
