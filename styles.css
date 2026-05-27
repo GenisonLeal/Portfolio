@@ -60,3 +60,34 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--accent-purple);
 }
+
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.main-wrapper {
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 5vw, 24px);
+  width: 100%;
+}
+
+.section {
+  padding: clamp(60px, 12vh, 100px) 0;
+  position: relative;
+  overflow: hidden;
+}
