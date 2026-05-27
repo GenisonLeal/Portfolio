@@ -100,3 +100,45 @@ const PORTFOLIO_DATA = {
       features: ["Logs em tempo real", "Suporte a Cron expressions", "Avisos via Telegram/Discord", "Auto-recuperação em falhas"]
     }
   ],
+
+  experiences: [
+    {
+      role: "Desenvolvedor Backend Junior",
+      company: "Vision Datalabs LLP",
+      location: "Navi Mumbai, Índia (Remoto)",
+      period: "Maio 2025 - Presente",
+      description: "Auxilio no desenvolvimento de microsserviços de IA generativa para tratamento de imagens de interiores e ferramentas para cálculo de tarifas logísticas.",
+      achievements: [
+        "Colaborei no desenvolvimento da API Room Visualizer baseada em modelos Gemini Pro.",
+        "Auxiliei na integração do Ratebot com banco de dados e Redis.",
+        "Implementei testes e pipelines de CI/CD para automatizar builds de testes."
+      ],
+      color: "var(--accent-blue)"
+    },
+    {
+      role: "Desenvolvedor Python (Estagiário)",
+      company: "Rejolut Technology Solutions",
+      location: "Navi Mumbai, Índia (Remoto)",
+      period: "Dezembro 2024 - Abril 2025",
+      description: "Auxiliei no desenvolvimento de algoritmos de processamento de texto e OCR para detecção automatizada de assinaturas físicas em contratos bancários.",
+      achievements: [
+        "Contribuí para a acurácia do modelo de detecção de fraudes contratuais.",
+        "Ajudei a otimizar processos de validação manual do time de compliance.",
+        "Auxiliei na otimização de queries SQL Server reduzindo gargalos críticos de leitura."
+      ],
+      color: "var(--accent-purple)"
+    },
+    {
+      role: "Desenvolvedor Python (Estagiário)",
+      company: "Autoplant System India",
+      location: "Mumbai, Índia (Remoto)",
+      period: "Dezembro 2023 - Junho 2024",
+      description: "Atuei na resolução de problemas de programação linear matemática aplicados à logística e distribuição de frotas industriais de cimento.",
+      achievements: [
+        "Auxiliei na criação do motor de decisão LPP economizando custos de frete ferroviário.",
+        "Desenvolvi scripts de Web Scraping robustos que extraíam preços diários de combustíveis de portais públicos."
+      ],
+      color: "#f97316"
+    }
+  ]
+};
