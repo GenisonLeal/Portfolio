@@ -142,3 +142,36 @@ const PORTFOLIO_DATA = {
     }
   ]
 };
+
+document.addEventListener('DOMContentLoaded', () => {
+  const devName = document.getElementById('devName');
+  if (devName) devName.textContent = PORTFOLIO_DATA.name;
+  const devDescription = document.getElementById('devDescription');
+  if (devDescription) devDescription.textContent = PORTFOLIO_DATA.description;
+  const aboutText1 = document.getElementById('aboutText1');
+  if (aboutText1) aboutText1.textContent = PORTFOLIO_DATA.about.bio1;
+  const aboutText2 = document.getElementById('aboutText2');
+  if (aboutText2) aboutText2.textContent = PORTFOLIO_DATA.about.bio2;
+  const contactEmail = document.getElementById('contactEmail');
+  if (contactEmail) contactEmail.textContent = PORTFOLIO_DATA.contact.email;
+  const contactPhone = document.getElementById('contactPhone');
+  if (contactPhone && PORTFOLIO_DATA.contact.phone) contactPhone.textContent = PORTFOLIO_DATA.contact.phone;
+  const contactLocation = document.getElementById('contactLocation');
+  if (contactLocation) contactLocation.textContent = PORTFOLIO_DATA.contact.location;
+  const footerBrandText = document.getElementById('footerBrandText');
+  if (footerBrandText) footerBrandText.textContent = PORTFOLIO_DATA.description;
+  const footerCopyright = document.getElementById('footerCopyright');
+  if (footerCopyright) footerCopyright.innerHTML = `&copy; 2026 ${PORTFOLIO_DATA.name}. Feito com paixão, dedicação e engenharia moderna.`;
+
+  renderSocialLinks();
+  renderSkills();
+  renderProjects();
+  renderTimeline();
+  startTypewriter();
+
+  setupNavbarScroll();
+  setupMobileMenu();
+  setupIntersectionObserver();
+  setupContactForm();
+  setupScrollTopBtn();
+});
