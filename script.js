@@ -358,3 +358,144 @@ function renderProjects() {
 
   draw();
 }
+
+function renderTimeline() {
+  const container = document.getElementById('experienceTimeline');
+  if (!container) return;
+
+  container.innerHTML = '';
+  PORTFOLIO_DATA.experiences.forEach((exp, index) => {
+    const item = document.createElement('div');
+    item.className = "timeline-item";
+    item.style.opacity = "0";
+
+    item.innerHTML = `
+      <div class="timeline-marker" style="box-shadow: 0 0 12px ${exp.color}80; background: ${exp.color};"></div>
+      
+      <div class="timeline-content">
+        <div class="timeline-date" style="color: ${exp.color};">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+          ${exp.period}
+        </div>
+        
+        <h3 class="timeline-role">${exp.role}</h3>
+        
+        <div class="timeline-company">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+          </svg>
+          ${exp.company}
+        </div>
+        
+        <div class="timeline-location">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+          </svg>
+          ${exp.location}
+        </div>
+        
+        <p class="timeline-description">${exp.description}</p>
+        
+        <div class="timeline-achievements">
+          <div class="timeline-achievements-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>
+            </svg>
+            Resultados Entregues
+          </div>
+          ${exp.achievements.map(ach => `
+            <div class="timeline-achievement-item">
+              <span class="achievement-check">✓</span>
+              <span>${ach}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+
+    container.appendChild(item);
+  });
+}
+
+function startTypewriter() {
+  const target = document.getElementById('typed');
+  if (!target) return;
+
+  let roleIdx = 0;
+  let charIdx = 0;
+  let isDeleting = false;
+  let typingSpeed = 100;
+
+  function tick() {
+    const currentRole = PORTFOLIO_DATA.roles[roleIdx];
+
+    if (isDeleting) {
+      target.textContent = currentRole.substring(0, charIdx - 1);
+      charIdx--;
+      typingSpeed = 50;
+    } else {
+      target.textContent = currentRole.substring(0, charIdx + 1);
+      charIdx++;
+      typingSpeed = 100;
+    }
+
+    if (!isDeleting && charIdx === currentRole.length) {
+      isDeleting = true;
+      typingSpeed = 2000;
+    } else if (isDeleting && charIdx === 0) {
+      isDeleting = false;
+      roleIdx = (roleIdx + 1) % PORTFOLIO_DATA.roles.length;
+      typingSpeed = 500;
+    }
+
+    setTimeout(tick, typingSpeed);
+  }
+
+  tick();
+}
+
+const cube = document.getElementById('pythonCube');
+const hero = document.getElementById('home');
+
+if (cube && hero) {
+  let rotX = -20;
+  let rotY = 35;
+
+  let targetRotX = -20;
+  let targetRotY = 35;
+  let isMouseOverHero = false;
+
+  hero.addEventListener('mousemove', (e) => {
+    isMouseOverHero = true;
+
+    const normalizedX = (e.clientX / window.innerWidth) - 0.5;
+    const normalizedY = (e.clientY / window.innerHeight) - 0.5;
+
+    targetRotY = normalizedX * 90 + 35;
+    targetRotX = -normalizedY * 90 - 20;
+  });
+
+  hero.addEventListener('mouseleave', () => {
+    isMouseOverHero = false;
+    targetRotX = -20;
+    targetRotY = 35;
+  });
+
+  function updateCubeRotation() {
+    if (!isMouseOverHero) {
+      targetRotY += 0.15;
+    }
+
+    rotX += (targetRotX - rotX) * 0.05;
+    rotY += (targetRotY - rotY) * 0.05;
+
+    cube.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+
+    requestAnimationFrame(updateCubeRotation);
+  }
+
+  updateCubeRotation();
+}
