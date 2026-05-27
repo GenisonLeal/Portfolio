@@ -499,3 +499,156 @@ if (cube && hero) {
 
   updateCubeRotation();
 }
+
+function setupNavbarScroll() {
+  const navbar = document.getElementById('navbar');
+  if (!navbar) return;
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  });
+}
+
+function scrollToSection(sectionId) {
+  const element = document.getElementById(sectionId);
+  if (element) {
+    element.scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+const logoLink = document.getElementById('logoLink');
+if (logoLink) {
+  logoLink.addEventListener('click', () => scrollToSection('home'));
+}
+
+function setupIntersectionObserver() {
+  const animateElements = document.querySelectorAll('.feature-card, .timeline-item, .contact-item, .skill-card, .project-card');
+  const observerOptions = {
+    threshold: 0.15,
+    rootMargin: "0px 0px -50px 0px"
+  };
+
+  const fadeObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.transition = "all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1)";
+        entry.target.style.opacity = "1";
+        entry.target.style.transform = "translateY(0)";
+
+        if (entry.target.classList.contains('skill-card')) {
+          const bar = entry.target.querySelector('.skill-progress-bar');
+          if (bar) {
+            const finalWidth = bar.getAttribute('data-width');
+            setTimeout(() => {
+              bar.style.width = finalWidth;
+            }, 100);
+          }
+        }
+
+        observer.unobserve(entry.target);
+      }
+    });
+  }, observerOptions);
+
+  animateElements.forEach(el => {
+    if (el.style.opacity !== "1") {
+      el.style.transform = "translateY(30px)";
+      fadeObserver.observe(el);
+    }
+  });
+}
+
+function setupMobileMenu() {
+  const toggle = document.getElementById('navbarToggle');
+  const menu = document.getElementById('mobileMenu');
+  const links = document.querySelectorAll('.mobile-nav-link, .nav-link');
+
+  if (!toggle || !menu) return;
+
+  toggle.addEventListener('click', () => {
+    toggle.classList.toggle('active');
+    menu.classList.toggle('active');
+  });
+
+  links.forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+
+      const targetSection = link.getAttribute('data-section');
+      scrollToSection(targetSection);
+
+      toggle.classList.remove('active');
+      menu.classList.remove('active');
+
+      links.forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
+    });
+  });
+}
+
+function setupContactForm() {
+  const form = document.getElementById('contactForm');
+  const modal = document.getElementById('submitModal');
+  const closeBtns = [
+    document.getElementById('modalClose'),
+    document.getElementById('modalOk'),
+    document.getElementById('modalBackdrop')
+  ];
+
+  if (!form || !modal) return;
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const formData = new FormData(form);
+    const payload = new URLSearchParams(formData).toString();
+
+    const submitBtn = form.querySelector('.btn-submit');
+    const originalText = submitBtn.innerHTML;
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = `<span>Enviando...</span> <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="animation: spin 1s linear infinite;"><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"/><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"/></svg>`;
+
+    fetch("/", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: payload
+    })
+      .then(response => {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalText;
+
+        if (response.ok) {
+          modal.classList.add('active');
+          form.reset();
+        } else {
+          alert("Ocorreu um erro no servidor do Netlify ao tentar enviar o formulário. Por favor, tente enviar diretamente por e-mail!");
+        }
+      })
+      .catch(error => {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalText;
+        console.error("Form submit error:", error);
+        alert("Houve um erro na sua conexão. Por favor, tente novamente.");
+      });
+  });
+
+  closeBtns.forEach(btn => {
+    if (btn) {
+      btn.addEventListener('click', () => {
+        modal.classList.remove('active');
+      });
+    }
+  });
+}
+
+const scriptStyle = document.createElement('style');
+scriptStyle.textContent = `
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+`;
+document.head.appendChild(scriptStyle);
