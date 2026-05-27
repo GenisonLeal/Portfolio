@@ -466,3 +466,17 @@
             </svg>
         </button>
     </div>
+
+    <!-- Modal de Confirmação de Formulário (Netlify Success Popup) -->
+    <div class="modal" id="submitModal" aria-hidden="true">
+        <div class="modal-backdrop" id="modalBackdrop"></div>
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button class="modal-close" id="modalClose" aria-label="Fechar">✕</button>
+            <div class="modal-illustration">🎉</div>
+            <h3 id="modalTitle">Mensagem Enviada!</h3>
+            <p class="modal-text">Obrigado pelo contato! Sua mensagem foi enviada com sucesso e responderei em até 24-48 horas.</p>
+            <div class="modal-actions">
+                <button class="btn-primary" id="modalOk">Excelente</button>
+            </div>
+        </div>
+    </div>
