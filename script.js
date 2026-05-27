@@ -652,3 +652,51 @@ scriptStyle.textContent = `
   }
 `;
 document.head.appendChild(scriptStyle);
+
+function zoomProjectImage(imagePath) {
+  const modal = document.getElementById('projectImageModal');
+  const img = document.getElementById('projectModalImg');
+  const closeBtns = [
+    document.getElementById('projectModalClose'),
+    document.getElementById('projectModalBackdrop')
+  ];
+
+  if (!modal || !img) return;
+
+  img.src = imagePath;
+  modal.classList.add('active');
+
+  closeBtns.forEach(btn => {
+    if (btn) {
+      btn.addEventListener('click', () => {
+        modal.classList.remove('active');
+      });
+    }
+  });
+}
+
+function setupScrollTopBtn() {
+  const btn = document.getElementById('scrollTopBtn');
+  if (!btn) return;
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 500) {
+      btn.classList.add('visible');
+    } else {
+      btn.classList.remove('visible');
+    }
+  });
+
+  btn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+
+function downloadResumeAction() {
+  const url = (PORTFOLIO_DATA.contact && PORTFOLIO_DATA.contact.resumeUrl) || "#";
+  if (url === "#") {
+    alert("Currículo pronto para ser anexado! Adicione o link para o seu arquivo PDF no objeto de dados em 'script.js' para ativá-lo.");
+  } else {
+    window.open(url, "_blank");
+  }
+}
