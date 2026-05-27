@@ -379,3 +379,19 @@
                             <span>Baixar Currículo</span>
                         </button>
                     </div>
+
+                    <!-- Formulário NATIVO DO NETLIFY -->
+                    <!-- O Netlify detecta formulários HTML que possuem o atributo data-netlify="true" -->
+                    <form class="contact-form" id="contactForm" data-aos="fade-left" name="portfolio-contact" method="POST" data-netlify="true">
+                        <!-- Campo oculto exigido pelo Netlify para formulários estáticos sem JS -->
+                        <input type="hidden" name="form-name" value="portfolio-contact" />
+                        
+                        <div class="form-group">
+                            <label for="name">Seu Nome</label>
+                            <input type="text" id="name" name="name" placeholder="Ex: João Silva" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Seu E-mail</label>
+                            <input type="email" id="email" name="email" placeholder="Ex: joao@provedor.com" required>
+                        </div>
