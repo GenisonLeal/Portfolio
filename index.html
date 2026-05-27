@@ -14,20 +14,70 @@
     <meta name="robots" content="index, follow">
 
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Portfólio Premium | Desenvolvedor Full Stack & Backend">
+    <meta property="og:title" content="Portfólio Premium | Desenvolvedor">
     <meta property="og:description"
-        content="Construindo soluções robustas de backend e interfaces ricas e interativas de última geração.">
+        content="Construindo soluções de backend e interfaces ricas e interativas de última geração.">
     <meta property="og:image" content="./img/profile.png">
 
+    <link rel="shortcut icon" href="./img/profile.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;600;700;800;900&display=swap"
+        rel="stylesheet">
 
 
-
-
-
+    <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
+    <nav id="navbar" class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo" id="logoLink">Portfólio</div>
 
+            <div class="navbar-menu" id="navbarMenu">
+                <a class="nav-link" href="#home" data-section="home">Início</a>
+                <a class="nav-link" href="#about" data-section="about">Sobre</a>
+                <a class="nav-link" href="#skills" data-section="skills">Habilidades</a>
+                <a class="nav-link" href="#projects" data-section="projects">Projetos</a>
+                <a class="nav-link" href="#experience" data-section="experience">Trajetória</a>
+                <a class="nav-link" href="#contact" data-section="contact">Contato</a>
+            </div>
+
+            <button class="navbar-toggle" id="navbarToggle" aria-label="Abrir Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+
+        <div class="mobile-menu" id="mobileMenu">
+            <a class="nav-link" href="#home" data-section="home">Início</a>
+            <a class="nav-link" href="#about" data-section="about">Sobre</a>
+            <a class="nav-link" href="#skills" data-section="skills">Habilidades</a>
+            <a class="nav-link" href="#projects" data-section="projects">Projetos</a>
+            <a class="nav-link" href="#experience" data-section="experience">Trajetória</a>
+            <a class="nav-link" href="#contact" data-section="contact">Contato</a>
+        </div>
+    </nav>
+
+    <div class="main-wrapper">
+
+        <section id="home" class="hero-section">
+            <div class="floating-shapes">
+                <div class="floating-shape shape-1"></div>
+                <div class="floating-shape shape-2"></div>
+                <div class="floating-shape shape-3"></div>
+                <div class="floating-shape shape-4"></div>
+                <div class="floating-shape shape-5"></div>
+                <div class="floating-shape shape-6"></div>
+            </div>
+
+            <div class="grid-background"></div>
+
+
+        </section>
+    </div>
 </body>
 
 </html>
