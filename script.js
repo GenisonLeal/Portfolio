@@ -32,43 +32,56 @@ const PORTFOLIO_DATA = {
 
   skills: [
     { name: "Python", level: 85, color: "#3b82f6, #2563eb", icon: "code" },
-    { name: "FastAPI", level: 80, color: "#10b981, #059669", icon: "zap" },
-    { name: "Django", level: 75, color: "#16a34a, #15803d", icon: "server" },
-    { name: "React", level: 70, color: "#60a5fa, #3b82f6", icon: "code" },
-    { name: "REST APIs & JSON", level: 85, color: "#7c3aed, #6d28d9", icon: "cloud" },
-    { name: "SQL (PostgreSQL/MS SQL)", level: 78, color: "#f97316, #ea580c", icon: "database" },
-    { name: "Docker", level: 65, color: "#3b82f6, #1d4ed8", icon: "server" },
-    { name: "Git & Gitflow", level: 85, color: "#ef4444, #dc2626", icon: "git-branch" }
+    { name: "Java", level: 80, color: "#f97316, #ea580c", icon: "code" },
+    { name: "Dart & Flutter", level: 75, color: "#60a5fa, #3b82f6", icon: "zap" },
+    { name: "SQL (MySQL/MariaDB)", level: 80, color: "#7c3aed, #6d28d9", icon: "database" },
+    { name: "HTML5 & CSS3", level: 85, color: "#ec4899, #d01c70", icon: "code" },
+    { name: "Git & GitHub", level: 85, color: "#ef4444, #dc2626", icon: "git-branch" },
+    { name: "Zabbix & Grafana", level: 70, color: "#10b981, #059669", icon: "cloud" },
+    { name: "Linux & Shell Script", level: 78, color: "#1f2937, #111827", icon: "server" }
   ],
 
   additionalSkills: [
-    "Node.js", "Express", "TypeScript", "MongoDB", "Redis",
-    "AWS (S3/EC2)", "CI/CD (GitHub Actions)", "Scrum", "Pandas & Numpy", "NoSQL"
+    "Análise de Sistemas (ADS)", "Inteligência Artificial (IA)", "Machine Learning", 
+    "Ubuntu/Linux Desktop", "Shell Scripting", "React (Básico)", "Docker", "802.1x Authentication"
   ],
 
   projects: [
     {
-      title: "Room Visualizer AI",
-      description: "Uma API alimentada por inteligência artificial baseada no Google Gemini que permite a usuários carregarem fotos de ambientes e trocar pisos, tintas ou papéis de parede de maneira realista e instantânea.",
-      icon: "🎨",
+      title: "Auth Script Linux",
+      description: "Script de automação e autenticação corporativa baseado no protocolo 802.1x para sistemas Ubuntu/Linux Desktop integrados com Active Directory (AD).",
+      icon: "🔑",
       image: "img/profile.png",
-      tech: ["FastAPI", "Gemini Pro Vision", "Python", "AWS S3", "OpenCV"],
-      github: "https://github.com",
-      live: "https://example.com",
+      tech: ["Python", "Shell Script", "Linux", "Ubuntu", "Active Directory"],
+      github: "https://github.com/GenisonLeal/SeuRepositorioAqui",
+      live: "https://github.com/GenisonLeal/SeuRepositorioAqui",
       gradient: "var(--accent-blue), var(--accent-purple)",
-      stars: "148",
-      views: "3.2k",
-      features: ["Segmentação automática", "Substituição de texturas", "Filtro anti-ruído", "Dashboard em React"]
+      stars: "24",
+      views: "1.2k",
+      features: ["Autenticação WPA2-Enterprise", "Criptografia de credenciais", "Interface CLI simplificada", "Instalador automático"]
+    },
+    {
+      title: "E-ducando",
+      description: "Plataforma web interativa desenvolvida com foco em educação aberta, facilitando o compartilhamento de materiais de estudos acadêmicos e videoaulas organizadas.",
+      icon: "🎓",
+      image: "img/profile.png",
+      tech: ["React", "JavaScript", "HTML5", "CSS3", "Git"],
+      github: "https://github.com/GenisonLeal/E-ducando",
+      live: "https://github.com/GenisonLeal/E-ducando",
+      gradient: "var(--accent-purple), var(--accent-pink)",
+      stars: "36",
+      views: "1.8k",
+      features: ["Grade de aulas dinâmica", "Filtro por categorias de disciplinas", "Carregamento ultra rápido", "Design responsivo moderno"]
     },
     {
       title: "Logistic Ratebot",
-      description: "Chatbot e API de alta performance para cálculo automatizado de fretes e rotas de logística integrada com Google Sheets e bancos de dados corporativos, reduzindo buscas manuais em 85%.",
+      description: "Chatbot e API para cálculo automatizado de fretes e rotas de logística integrada com Google Sheets e bancos de dados corporativos, reduzindo buscas manuais em 85%.",
       icon: "🚚",
       image: "img/profile.png",
       tech: ["FastAPI", "Google Sheets API", "SQL Server", "Pandas", "Redis"],
-      github: "https://github.com",
-      live: "https://example.com",
-      gradient: "var(--accent-purple), var(--accent-pink)",
+      github: "https://github.com/GenisonLeal",
+      live: "https://github.com/GenisonLeal",
+      gradient: "var(--accent-pink), #f97316",
       stars: "96",
       views: "1.8k",
       features: ["Consulta em menos de 100ms", "Algoritmo de menor rota", "Geração de PDFs", "Integração WhatsApp"]
@@ -79,25 +92,12 @@ const PORTFOLIO_DATA = {
       icon: "💬",
       image: "img/profile.png",
       tech: ["Python", "LangChain", "OpenAI API", "SQL Server", "React"],
-      github: "https://github.com",
-      live: "https://example.com",
-      gradient: "var(--accent-pink), #f97316",
+      github: "https://github.com/GenisonLeal",
+      live: "https://github.com/GenisonLeal",
+      gradient: "#f97316, var(--accent-blue)",
       stars: "215",
       views: "5.4k",
       features: ["Tratamento anti-SQL Injection", "Sugestão de auto-correção", "Gráficos integrados", "Role-based JWT Auth"]
-    },
-    {
-      title: "Task Automator Suite",
-      description: "Suíte web para agendamento e orquestração de tarefas assíncronas periódicas (scrapers, relatórios de vendas e backups) com interface de controle moderna baseada em WebSockets.",
-      icon: "⚙️",
-      image: "img/profile.png",
-      tech: ["Django", "Celery", "Redis", "JavaScript", "HTML5/CSS3"],
-      github: "https://github.com",
-      live: "https://example.com",
-      gradient: "#f97316, var(--accent-blue)",
-      stars: "82",
-      views: "1.1k",
-      features: ["Logs em tempo real", "Suporte a Cron expressions", "Avisos via Telegram/Discord", "Auto-recuperação em falhas"]
     }
   ],
 
