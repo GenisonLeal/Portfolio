@@ -73,3 +73,30 @@ const PORTFOLIO_DATA = {
       views: "1.8k",
       features: ["Consulta em menos de 100ms", "Algoritmo de menor rota", "Geração de PDFs", "Integração WhatsApp"]
     },
+    {
+      title: "SQL Chatbot Inteligente",
+      description: "Um chatbot conversacional de linguagem natural para SQL. Traduz perguntas em texto livre feitas por gestores de vendas direto em queries SQL seguras, detectando tabelas e estoque em tempo real.",
+      icon: "💬",
+      image: "img/profile.png",
+      tech: ["Python", "LangChain", "OpenAI API", "SQL Server", "React"],
+      github: "https://github.com",
+      live: "https://example.com",
+      gradient: "var(--accent-pink), #f97316",
+      stars: "215",
+      views: "5.4k",
+      features: ["Tratamento anti-SQL Injection", "Sugestão de auto-correção", "Gráficos integrados", "Role-based JWT Auth"]
+    },
+    {
+      title: "Task Automator Suite",
+      description: "Suíte web para agendamento e orquestração de tarefas assíncronas periódicas (scrapers, relatórios de vendas e backups) com interface de controle moderna baseada em WebSockets.",
+      icon: "⚙️",
+      image: "img/profile.png",
+      tech: ["Django", "Celery", "Redis", "JavaScript", "HTML5/CSS3"],
+      github: "https://github.com",
+      live: "https://example.com",
+      gradient: "#f97316, var(--accent-blue)",
+      stars: "82",
+      views: "1.1k",
+      features: ["Logs em tempo real", "Suporte a Cron expressions", "Avisos via Telegram/Discord", "Auto-recuperação em falhas"]
+    }
+  ],
