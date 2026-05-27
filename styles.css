@@ -584,3 +584,101 @@ a {
 @keyframes rotate-orbit-1 { 100% { transform: rotateX(70deg) rotateY(15deg) rotateZ(360deg); } }
 @keyframes rotate-orbit-2 { 100% { transform: rotateX(65deg) rotateY(-20deg) rotateZ(-360deg); } }
 @keyframes rotate-orbit-3 { 100% { transform: rotateX(60deg) rotateY(40deg) rotateZ(360deg); } }
+
+.cube-3d {
+  width: 160px;
+  height: 160px;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(-20deg) rotateY(35deg);
+  transition: transform 0.5s cubic-bezier(0.1, 0.8, 0.2, 1);
+}
+
+.cube-face {
+  position: absolute;
+  width: 160px;
+  height: 160px;
+  background: rgba(17, 24, 39, 0.8);
+  border: 1.5px solid var(--border-glow);
+  box-shadow: inset 0 0 25px rgba(124, 58, 237, 0.25);
+  backdrop-filter: var(--glass-blur);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  border-radius: 8px;
+  backface-visibility: visible;
+}
+
+.face-front { transform: translateZ(80px); }
+.face-back { transform: rotateY(180deg) translateZ(80px); }
+.face-left { transform: rotateY(-90deg) translateZ(80px); }
+.face-right { transform: rotateY(90deg) translateZ(80px); }
+.face-top { transform: rotateX(90deg) translateZ(80px); }
+.face-bottom { transform: rotateX(-90deg) translateZ(80px); }
+
+.py-logo {
+  font-family: 'Poppins', sans-serif;
+  font-size: 64px;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-purple) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 10px var(--accent-purple-glow));
+}
+
+.py-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--accent-pink);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--accent-pink);
+  margin-top: 4px;
+}
+
+.face-emoji {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.face-text {
+  font-size: 11px;
+  color: var(--text-secondary);
+  text-align: center;
+  line-height: 1.4;
+}
+
+.face-code {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 11px;
+  color: var(--accent-pink);
+  white-space: pre-wrap;
+  text-align: left;
+}
+
+.face-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.central-glow {
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.4) 0%, transparent 70%);
+  filter: blur(10px);
+  pointer-events: none;
+  z-index: -1;
+  animation: glow-pulse 3s infinite alternate ease-in-out;
+}
+
+@keyframes glow-pulse {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  100% { transform: scale(1.1); opacity: 1; }
+}
