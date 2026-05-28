@@ -48,19 +48,6 @@ const PORTFOLIO_DATA = {
 
   projects: [
     {
-      title: "Auth Script Linux",
-      description: "Script de automação e autenticação corporativa baseado no protocolo 802.1x para sistemas Ubuntu/Linux Desktop integrados com Active Directory (AD).",
-      icon: "🔑",
-      image: "img/profile.png",
-      tech: ["Python", "Shell Script", "Linux", "Ubuntu", "Active Directory"],
-      github: "https://github.com/GenisonLeal/SeuRepositorioAqui",
-      live: "https://github.com/GenisonLeal/SeuRepositorioAqui",
-      gradient: "var(--accent-blue), var(--accent-purple)",
-      stars: "24",
-      views: "1.2k",
-      features: ["Autenticação WPA2-Enterprise", "Criptografia de credenciais", "Interface CLI simplificada", "Instalador automático"]
-    },
-    {
       title: "E-ducando",
       description: "Plataforma web interativa desenvolvida com foco em educação aberta, facilitando o compartilhamento de materiais de estudos acadêmicos e videoaulas organizadas.",
       icon: "🎓",
@@ -69,35 +56,51 @@ const PORTFOLIO_DATA = {
       github: "https://github.com/GenisonLeal/E-ducando",
       live: "https://github.com/GenisonLeal/E-ducando",
       gradient: "var(--accent-purple), var(--accent-pink)",
-      stars: "36",
-      views: "1.8k",
-      features: ["Grade de aulas dinâmica", "Filtro por categorias de disciplinas", "Carregamento ultra rápido", "Design responsivo moderno"]
+      features: ["Grade de aulas dinâmica", "Filtro por disciplinas", "Interface amigável", "Design responsivo moderno"]
     },
     {
-      title: "Logistic Ratebot",
-      description: "Chatbot e API para cálculo automatizado de fretes e rotas de logística integrada com Google Sheets e bancos de dados corporativos, reduzindo buscas manuais em 85%.",
-      icon: "🚚",
+      title: "app_facul",
+      description: "Aplicativo mobile acadêmico completo desenvolvido em Flutter para otimizar a organização de tarefas, horários e acompanhamento de notas de estudantes.",
+      icon: "📱",
       image: "img/profile.png",
-      tech: ["FastAPI", "Google Sheets API", "SQL Server", "Pandas", "Redis"],
-      github: "https://github.com/GenisonLeal",
-      live: "https://github.com/GenisonLeal",
+      tech: ["Flutter", "Dart", "Android", "iOS", "Git"],
+      github: "https://github.com/GenisonLeal/app_facul",
+      live: "https://github.com/GenisonLeal/app_facul",
+      gradient: "var(--accent-blue), var(--accent-purple)",
+      features: ["Grade horária interativa", "Organizador de tarefas", "Cálculo automático de médias", "Notificações push"]
+    },
+    {
+      title: "santander-dev-2025",
+      description: "API RESTful desenvolvida durante o Bootcamp Santander Dev 2025, focada em boas práticas de engenharia de software, POO e persistência robusta.",
+      icon: "☕",
+      image: "img/profile.png",
+      tech: ["Java", "Spring Boot", "Spring Data JPA", "PostgreSQL", "REST API"],
+      github: "https://github.com/GenisonLeal/santander-dev-2025",
+      live: "https://github.com/GenisonLeal/santander-dev-2025",
       gradient: "var(--accent-pink), #f97316",
-      stars: "96",
-      views: "1.8k",
-      features: ["Consulta em menos de 100ms", "Algoritmo de menor rota", "Geração de PDFs", "Integração WhatsApp"]
+      features: ["Arquitetura em camadas (DTO)", "Tratamento global de exceções", "Documentação Swagger/OpenAPI", "Persistência em PostgreSQL"]
     },
     {
-      title: "SQL Chatbot Inteligente",
-      description: "Um chatbot conversacional de linguagem natural para SQL. Traduz perguntas em texto livre feitas por gestores de vendas direto em queries SQL seguras, detectando tabelas e estoque em tempo real.",
-      icon: "💬",
+      title: "projeto-spring",
+      description: "Projeto prático de API empresarial com o ecossistema Spring Boot, explorando a integração de banco de dados relacional e padrões de desenvolvimento modernos.",
+      icon: "🌱",
       image: "img/profile.png",
-      tech: ["Python", "LangChain", "OpenAI API", "SQL Server", "React"],
-      github: "https://github.com/GenisonLeal",
-      live: "https://github.com/GenisonLeal",
+      tech: ["Java", "Spring Boot", "Hibernate", "H2 Database", "Git"],
+      github: "https://github.com/GenisonLeal/projeto-spring",
+      live: "https://github.com/GenisonLeal/projeto-spring",
       gradient: "#f97316, var(--accent-blue)",
-      stars: "215",
-      views: "5.4k",
-      features: ["Tratamento anti-SQL Injection", "Sugestão de auto-correção", "Gráficos integrados", "Role-based JWT Auth"]
+      features: ["Mapeamento Objeto-Relacional", "Injeção de dependências", "Queries customizadas", "Endpoints REST estruturados"]
+    },
+    {
+      title: "board-java",
+      description: "Simulador interativo de quadro de tarefas no terminal, exercitando conceitos fundamentais de POO, lógica estruturada e fluxo de dados em Java.",
+      icon: "📋",
+      image: "img/profile.png",
+      tech: ["Java", "POO", "Lógica de Programação", "Git", "Console CLI"],
+      github: "https://github.com/GenisonLeal/board-java",
+      live: "https://github.com/GenisonLeal/board-java",
+      gradient: "var(--accent-blue), var(--accent-pink)",
+      features: ["Programação Orientada a Objetos", "Estrutura de dados em memória", "Menu CLI interativo", "Gerenciamento de estados de tarefas"]
     }
   ],
 
