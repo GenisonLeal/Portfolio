@@ -31,14 +31,14 @@ const PORTFOLIO_DATA = {
   ],
 
   skills: [
-    { name: "Python", level: 85, color: "#3b82f6, #2563eb", icon: "code" },
-    { name: "Java", level: 80, color: "#f97316, #ea580c", icon: "code" },
-    { name: "Dart & Flutter", level: 75, color: "#60a5fa, #3b82f6", icon: "zap" },
-    { name: "SQL (MySQL/MariaDB)", level: 80, color: "#7c3aed, #6d28d9", icon: "database" },
-    { name: "HTML5 & CSS3", level: 85, color: "#ec4899, #d01c70", icon: "code" },
-    { name: "Git & GitHub", level: 85, color: "#ef4444, #dc2626", icon: "git-branch" },
-    { name: "Zabbix & Grafana", level: 70, color: "#10b981, #059669", icon: "cloud" },
-    { name: "Linux & Shell Script", level: 78, color: "#1f2937, #111827", icon: "server" }
+    { name: "Git & GitHub", level: 75, color: "#ef4444, #dc2626", icon: "git-branch" },
+    { name: "Java", level: 70, color: "#f97316, #ea580c", icon: "code" },
+    { name: "SQL (MySQL/MariaDB)", level: 65, color: "#7c3aed, #6d28d9", icon: "database" },
+    { name: "HTML5 & CSS3", level: 65, color: "#ec4899, #d01c70", icon: "code" },
+    { name: "Linux & Shell Script", level: 60, color: "#1f2937, #111827", icon: "server" },
+    { name: "Dart & Flutter", level: 55, color: "#60a5fa, #3b82f6", icon: "zap" },
+    { name: "Python", level: 50, color: "#3b82f6, #2563eb", icon: "code" },
+    { name: "Zabbix & Grafana", level: 45, color: "#10b981, #059669", icon: "cloud" }
   ],
 
   additionalSkills: [
