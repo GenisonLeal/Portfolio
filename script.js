@@ -287,10 +287,6 @@ function renderProjects() {
           <div class="project-card-front">
             <div class="project-media-container">
               <img src="${project.image}" alt="${project.title}" class="project-thumb">
-              <div class="project-stats">
-                <div class="stat-badge">⭐ ${project.stars}</div>
-                <div class="stat-badge">👁️ ${project.views}</div>
-              </div>
               <div class="flip-hint">
                 <span>🔄</span> Hover para explorar
               </div>
